@@ -1,0 +1,52 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: blog
+    label: Artikel Blog
+    type: collection
+    path: src/content/blog
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, description, category]
+    fields:
+      - name: title
+        label: Tajuk artikel
+        type: string
+        required: true
+      - name: description
+        label: Ringkasan SEO
+        type: text
+        required: true
+      - name: date
+        label: Tarikh terbit
+        type: date
+        required: true
+      - name: author
+        label: Penulis
+        type: string
+      - name: category
+        label: Kategori
+        type: select
+        options:
+          values:
+            - Panduan Rent to Own
+            - Barang Elektrik Rumah
+            - Aircond
+            - Peti Sejuk
+            - Mesin Basuh
+            - TV & Hiburan
+            - Tips Kewangan
+      - name: cover
+        label: Gambar utama
+        type: image
+      - name: draft
+        label: Simpan sebagai draf
+        type: boolean
+      - name: body
+        label: Kandungan artikel
+        type: rich-text

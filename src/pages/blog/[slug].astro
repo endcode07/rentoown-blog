@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+export async function getStaticPaths() {
+ const posts = await getCollection("blog", ({ data }) => !data.draft);
+ return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"});
+---
+<BaseLayout title={`${post.data.title} | Panduan Rent to Own`} description={post.data.description}>
+<main class="wrap"><article class="article">
+<a class="muted" href="/blog/">← Kembali ke blog</a>
+<div class="eyebrow" style="margin-top:28px">{post.data.category ?? "Panduan"}</div>
+<h1>{post.data.title}</h1><p class="muted">{date}{post.data.author ? ` · ${post.data.author}` : ""}</p>
+{post.data.cover && <img class="article-cover" src={post.data.cover} alt={post.data.title} />}
+<div class="article-body"><Content /></div>
+<div class="notice" style="margin-top:40px">Maklumat di artikel ini ialah panduan umum. Semak terma, caj dan kelulusan terkini dengan pihak pembiaya sebelum membuat permohonan.</div>
+<p style="margin-top:28px"><a class="btn" href="https://rentoown.win/mie">Lihat pilihan barang rumah</a></p>
+</article></main></BaseLayout>

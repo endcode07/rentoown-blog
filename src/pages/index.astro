@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import site from "../data/site.json";
+---
+<BaseLayout title={`Barang Rumah Bayar Bulanan | ${site.siteName}`} description={site.tagline}>
+<main>
+<div class="iframe-wrap"><iframe class="product-frame" src="https://rentoown.win/mie" title="Barang rumah Rent to Own" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="fallback">Jika kandungan tidak muncul, <a href="https://rentoown.win/mie" target="_blank" rel="noopener">buka halaman produk asal</a>.</div>
+<section class="wrap section"><div class="section-head"><div><div class="eyebrow">Info & panduan</div><h2>Kenali pilihan sebelum memohon</h2><p class="muted">Baca panduan ringkas berkaitan barang rumah dan bayaran bulanan.</p></div><a class="btn" href="/blog/">Baca semua artikel</a></div></section>
+</main>
+</BaseLayout>

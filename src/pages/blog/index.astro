@@ -1,0 +1,14 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title="Blog | Panduan Rent to Own" description="Artikel dan panduan berkaitan barang rumah rent to own.">
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Blog & panduan</div><h1>Info yang membantu sebelum lengkapkan rumah.</h1><p class="lead">Panduan ringkas tentang pilihan barang rumah, konsep rent to own dan perkara yang elok difahami sebelum membuat permohonan.</p></section>
+<section class="section">
+{posts.length > 0 ? <div class="cards">{posts.map((post) => <a class="card" href={`/blog/${post.id}/`}>
+{post.data.cover ? <img class="cover" src={post.data.cover} alt={post.data.title} /> : <div class="cover"></div>}
+<div class="card-body"><div class="meta"><span>{post.data.date.toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"})}</span>{post.data.category && <span class="tag">{post.data.category}</span>}</div><h3>{post.data.title}</h3><p>{post.data.description}</p><strong>Baca artikel →</strong></div>
+</a>)}</div> : <div class="notice">Belum ada artikel diterbitkan. Artikel yang disimpan sebagai draf tidak akan dipaparkan di sini.</div>}
+</section></main></BaseLayout>

@@ -1,2 +1,8 @@
 import { defineConfig } from "astro/config";
-export default defineConfig({ output: "static" });
+import sitemap from "@astrojs/sitemap";
+
+export default defineConfig({
+  site: "https://rentoown-blog.pages.dev",
+  output: "static",
+  integrations: [sitemap()],
+});
